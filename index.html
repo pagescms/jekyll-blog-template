@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<h1>Latest stories</h1>
+<div class="posts">
+  {% for post in site.posts %}
+  <article>
+    {% if post.cover %}<img src="{{ post.cover | relative_url | escape }}" alt="">{% endif %}
+    <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+    <p>{{ post.description | escape }}</p>
+  </article>
+  {% endfor %}
+</div>
